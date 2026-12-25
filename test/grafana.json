@@ -1,0 +1,9 @@
+{
+  "receiver": "line", "status": "firing", "orgId": 1, "externalURL": "https://grafana.example.com/", "version": "1", "title": "[FIRING:1]", "state": "alerting",
+  "alerts": [
+    { "status": "firing", "labels": { "alertname": "High CPU", "grafana_folder": "Prod" }, "annotations": { "summary": "CPU 95%" },
+      "startsAt": "2026-12-25T21:30:00+07:00", "endsAt": "0001-01-01T00:00:00Z", "generatorURL": "https://grafana.example.com/alerting/grafana/x/view", "fingerprint": "a",
+      "silenceURL": "https://grafana.example.com/alerting/silence/new?alertmanager=grafana", "dashboardURL": "https://grafana.example.com/d/abc",
+      "panelURL": "https://grafana.example.com/d/abc?viewPanel=2", "values": { "B": 95 } }
+  ]
+}

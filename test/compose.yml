@@ -1,0 +1,21 @@
+# The real Alertmanager and Grafana, sending to a pretend LINE. See test/e2e.sh
+services:
+  fake-line:
+    image: python:3.13-alpine
+    command: python /fake-line.py
+    volumes: ["./fake-line.py:/fake-line.py:ro"]
+  alertmanager-line:
+    build: ..
+    environment:
+      LINE_API_URL: http://fake-line
+      LINE_CHANNEL_ACCESS_TOKEN: test
+      LINE_TO: Ctest
+      AUTH_TOKEN: 0123456789abcdef
+    ports: ["8080:8080"]
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    volumes: ["./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    ports: ["9093:9093"]
+  grafana:
+    image: grafana/grafana:13.4.1
+    volumes: ["./grafana/alerting:/etc/grafana/provisioning/alerting:ro"]

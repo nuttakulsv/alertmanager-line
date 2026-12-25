@@ -1,0 +1,10 @@
+route:
+  receiver: line
+  group_by: [alertname]
+  group_wait: 1s
+receivers:
+  - name: line
+    webhook_configs:
+      - url: http://alertmanager-line:8080/alert
+        http_config:
+          authorization: { credentials: 0123456789abcdef }

@@ -1,0 +1,12 @@
+{
+  "version": "4", "receiver": "line", "status": "firing", "groupKey": "{}:{}", "truncatedAlerts": 0,
+  "externalURL": "http://alertmanager:9093",
+  "alerts": [
+    { "status": "resolved", "labels": { "alertname": "ServiceDown", "severity": "critical", "instance": "web-02:9100", "job": "node" },
+      "annotations": { "summary": "web-02 ตอบแล้ว" }, "startsAt": "2026-12-25T13:00:00Z", "endsAt": "2026-12-25T14:05:00Z", "generatorURL": "not a link" },
+    { "status": "firing", "labels": { "alertname": "HighLatency", "severity": "warning", "service": "checkout" },
+      "annotations": { "summary": "หน้าชำระเงินช้า", "description": "p95 = 2.4 วินาที นานกว่า 10 นาที" }, "startsAt": "2026-12-25T14:20:00Z", "endsAt": "0001-01-01T00:00:00Z", "generatorURL": "http://prometheus/graph?g0.expr=x" },
+    { "status": "firing", "labels": { "alertname": "DiskFull", "severity": "critical", "instance": "db-01:9100", "job": "node" },
+      "annotations": { "summary": "ดิสก์ใกล้เต็ม", "description": "/var/lib/postgresql เหลือ 4%" }, "startsAt": "2026-12-25T14:30:00Z", "endsAt": "0001-01-01T00:00:00Z", "generatorURL": "http://prometheus/graph?g0.expr=y" }
+  ]
+}

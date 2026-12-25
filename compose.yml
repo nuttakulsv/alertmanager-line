@@ -1,0 +1,7 @@
+services:
+  alertmanager-line:
+    image: ghcr.io/nuttakulsv/alertmanager-line:1
+    env_file: .env
+    ports: ["127.0.0.1:8080:8080"]
+    restart: unless-stopped
+    stop_grace_period: 60s # time to finish sending
