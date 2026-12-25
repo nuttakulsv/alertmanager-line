@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/base64"
@@ -314,7 +315,12 @@ func TestFindingTheID(t *testing.T) {
 }
 
 func TestMetrics(t *testing.T) {
-	_, srv, _ := start(t)
+	s, srv, _ := start(t)
+	gone, cancel := context.WithCancel(context.Background())
+	cancel()
+	if limit, used, err := s.line.quota(gone); limit != 300 || used != 120 || err != nil {
+		t.Error("a scraper that hung up spoiled the shared quota", limit, used, err)
+	}
 	post(t, srv.URL+"/api/notify", "application/x-www-form-urlencoded", "message=x")
 	res, err := http.Get(srv.URL + "/metrics")
 	if err != nil {

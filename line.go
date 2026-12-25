@@ -22,7 +22,7 @@ type line struct {
 	wait  time.Duration // before the first retry, doubled each time
 
 	mu        sync.Mutex
-	quotaAt   time.Time
+	quotaNext time.Time
 	quotaMax  int64
 	quotaUsed int64
 	quotaErr  error
@@ -74,12 +74,14 @@ func (l *line) reply(ctx context.Context, replyToken string, message any) error 
 	return l.call(ctx, "POST", "/v2/bot/message/reply", map[string]any{"replyToken": replyToken, "messages": []any{message}}, "", nil)
 }
 
-// quota is cached for five minutes so that scraping does not turn into traffic to LINE. limit is -1 when there is none.
+// quota is cached for five minutes so that scraping does not turn into traffic to LINE, and a failure
+// for 30 seconds. limit is -1 when there is none.
 func (l *line) quota(ctx context.Context) (limit, used int64, err error) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	if time.Since(l.quotaAt) > 5*time.Minute {
-		ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	if time.Now().After(l.quotaNext) {
+		// Everyone shares the result, so a scraper that hangs up must not spoil it.
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
 		defer cancel()
 		var q struct {
 			Type  string
@@ -90,7 +92,11 @@ func (l *line) quota(ctx context.Context) (limit, used int64, err error) {
 		if l.quotaErr == nil {
 			l.quotaErr = l.call(ctx, "GET", "/v2/bot/message/quota/consumption", nil, "", &c)
 		}
-		l.quotaAt, l.quotaMax, l.quotaUsed = time.Now(), q.Value, c.TotalUsage
+		if l.quotaErr != nil {
+			l.quotaNext = time.Now().Add(30 * time.Second)
+			return 0, 0, l.quotaErr
+		}
+		l.quotaNext, l.quotaMax, l.quotaUsed = time.Now().Add(5*time.Minute), q.Value, c.TotalUsage
 		if q.Type != "limited" {
 			l.quotaMax = -1
 		}
