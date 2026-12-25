@@ -104,4 +104,9 @@ LINE นับตามจำนวนคนที่ได้รับ แจ�
 - การจำว่าใครได้รับแล้วอยู่ในหน่วยความจำ ถ้าโปรแกรมรีสตาร์ตระหว่างที่ Alertmanager กำลังส่งใหม่ บางคนอาจได้ซ้ำ
 - ทุก push ทดสอบกับ Alertmanager และ Grafana ตัวจริง แต่ฝั่ง LINE เป็น[ตัวจำลอง](test/fake-line.py) รูปแบบการ์ดตรวจกับ type ของ LINE SDK ทางการแล้ว ภาพด้านบนเป็นภาพจำลอง
 
+## ใช้คู่กับ
+
+- [prometheus-grafana-stack](https://github.com/nuttakulsv/prometheus-grafana-stack) Prometheus, Grafana, Loki, Tempo พร้อมกฎแจ้งเตือนและคู่มือ ต่อกับตัวนี้ไว้แล้ว
+- [pm25-thailand](https://github.com/nuttakulsv/pm25-thailand) แดชบอร์ดฝุ่นของไทยที่แจ้งเตือนเข้า LINE
+
 MIT

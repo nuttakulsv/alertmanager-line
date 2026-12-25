@@ -45,4 +45,6 @@ LINE counts one message per person who receives it, so one alert to a group of t
 - Who already received an alert is kept in memory. A restart in the middle of a retry can cause a duplicate.
 - CI runs the real Alertmanager and Grafana, but LINE itself is [simulated](test/fake-line.py). The card format was checked against the official LINE SDK types. The picture above is a rendering, not a screenshot of LINE.
 
+Works out of the box with [prometheus-grafana-stack](https://github.com/nuttakulsv/prometheus-grafana-stack) and [pm25-thailand](https://github.com/nuttakulsv/pm25-thailand).
+
 MIT
