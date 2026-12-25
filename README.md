@@ -107,6 +107,7 @@ LINE นับตามจำนวนคนที่ได้รับ แจ�
 ## ใช้คู่กับ
 
 - [prometheus-grafana-stack](https://github.com/nuttakulsv/prometheus-grafana-stack) Prometheus, Grafana, Loki, Tempo พร้อมกฎแจ้งเตือนและคู่มือ ต่อกับตัวนี้ไว้แล้ว
+- [influxdb-grafana-stack](https://github.com/nuttakulsv/influxdb-grafana-stack) InfluxDB, Telegraf, MQTT และ Grafana สำหรับเซนเซอร์และเครื่อง ต่อกับตัวนี้ไว้แล้ว
 - [pm25-thailand](https://github.com/nuttakulsv/pm25-thailand) แดชบอร์ดฝุ่นของไทยที่แจ้งเตือนเข้า LINE
 
 MIT
